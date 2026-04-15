@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusHR - Gestión de Vacante</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: transparent; /* Para que se vea el fondo de Power Apps */
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-2xl bg-white rounded-[10px] shadow-[0_15px_30px_0_rgba(0,125,171,0.15)] flex flex-col overflow-hidden">
+        
+        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-gray-800">Detalles de la Vacante</h2>
+            <button class="w-10 h-10 flex items-center justify-center rounded hover:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-2xl">&times;</span>
+            </button>
+        </div>
+
+        <form id="vacanteForm" class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Nombre</label>
+                    <input type="text" id="nombre" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] focus:ring-1 focus:ring-[#007dab] focus:shadow-[0_0_0_4px_rgba(0,125,171,0.25)] transition-all">
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Cargo</label>
+                    <input type="text" id="cargo" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] focus:ring-1 focus:ring-[#007dab] focus:shadow-[0_0_0_4px_rgba(0,125,171,0.25)] transition-all">
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Departamento</label>
+                    <select id="departamento" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] transition-all bg-white">
+                        <option value="796900000">Desarrollo</option>
+                        <option value="796900001">Recursos Humanos</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Estado</label>
+                    <select id="estado" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] transition-all bg-white">
+                        <option value="796900000">Activa</option>
+                        <option value="796900001">Cerrada</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Modalidad</label>
+                    <select id="modalidad" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] transition-all bg-white">
+                        <option value="796900000">Remoto</option>
+                        <option value="796900001">Presencial</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Prioridad</label>
+                    <select id="prioridad" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] transition-all bg-white">
+                        <option value="796900000">Alta</option>
+                        <option value="796900001">Media</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Sueldo</label>
+                    <input type="number" id="sueldo" class="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#007dab] focus:ring-1 focus:ring-[#007dab] transition-all">
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="text-[0.875rem] font-bold text-gray-700 mb-2">Vacante</label>
+                    <div class="w-full bg-gray-100 rounded px-3 py-2.5 text-gray-400 border border-transparent">
+                        Campo de ID...
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-end">
+                <button type="submit" class="bg-[#007dab] hover:bg-[#006489] text-white font-medium py-2.5 px-6 rounded transition-all active:scale-95 text-[0.875rem]">
+                    Guardar Vacante
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('vacanteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Aquí capturas los datos para el Webhook
+            const data = {
+                nombre: document.getElementById('nombre').value,
+                cargo: document.getElementById('cargo').value,
+                departamento: document.getElementById('departamento').value,
+                estado: document.getElementById('estado').value
+                // ... agrega los demás
+            };
+
+            console.log("Enviando a Power Automate:", data);
+            alert("¡Datos preparados para el flujo!");
+        });
+    </script>
+</body>
+</html>
